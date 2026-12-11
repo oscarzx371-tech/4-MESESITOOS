@@ -1,0 +1,29 @@
+:root {
+  /* Paleta Espacial Profunda */
+  --bg-space-deep: #05070e;
+  --bg-space-nebula: #0c1226;
+  --glass-bg: rgba(15, 21, 40, 0.65);
+  --glass-bg-hover: rgba(25, 34, 62, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-gold: rgba(251, 191, 36, 0.35);
+
+  /* Acentos Saturno y Spotify */
+  --saturn-gold: #fbbf24;
+  --saturn-amber: #d97706;
+  --saturn-glow: rgba(251, 191, 36, 0.25);
+  --spotify-accent: #1ed760;
+
+  /* Textos */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Tipografía */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cinzel', Georgia, serif;
+
+  /* Dimensiones */
+  --player-height: 88px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+}

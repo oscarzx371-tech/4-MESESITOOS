@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 Meses y aun sigues siendo mi UNIVERSO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Lienzo espacial animado -->
+  <canvas id="space-canvas"></canvas>
+
+  <!-- Pantalla de bienvenida para habilitar audio automático -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-card">
+      <span class="saturn-badge">4 MESES JUNTOS</span>
+      <h1 class="welcome-title">Eres mi UNIVERSO COMPLETO</h1>
+      <p class="welcome-subtitle"> Nunca lo olvides.</p>
+      <button id="enter-universe-btn" class="btn-primary">
+        <span>Iniciar Viaje</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Sección Hero: Constelación + Contador -->
+    <header class="hero-section">
+      <div class="constellation-hero-box" aria-label="Constelación de nuestros personajes">
+        <div class="constellation-aura"></div>
+        <img
+          src="assets/imagenes/constelacion-pareja.png"
+          alt="Constelación de nuestros personajes en el espacio"
+          class="constellation-artwork"
+        >
+      </div>
+
+      <div class="hero-text">
+        <p class="hero-kicker">4 MESES</p>
+        <h2 id="hero-headline" class="hero-title">4 Meses Siendo Mi Lugar Favorito</h2>
+        <p id="hero-dedication" class="hero-description">
+          Entre millones de personas, coincidir contigo sigue siendo mi mejor casualidad.
+        </p>
+
+        <!-- Contador en vivo -->
+        <div class="time-counter" id="time-counter">
+          <div class="counter-box">
+            <span id="count-days">122</span>
+            <small>Días</small>
+          </div>
+          <div class="counter-box">
+            <span id="count-hours">00</span>
+            <small>Horas</small>
+          </div>
+          <div class="counter-box">
+            <span id="count-minutes">00</span>
+            <small>Minutos</small>
+          </div>
+          <div class="counter-box">
+            <span id="count-seconds">00</span>
+            <small>Segundos</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección de Historia Larga con Fotos Alrededor -->
+    <section class="story-orbit-section" id="our-story">
+      <div class="section-header">
+        <span class="section-tag">NUESTROS HERMOSOS RECUERDOS</span>
+        <h3>4 Meses, QUE RAPIDO PASA EL TIEMPO</h3>
+        <p>Cada palabra y cada instante recuerdan lo que somos.</p>
+      </div>
+
+      <div class="story-orbit-layout">
+        <aside class="story-side-photos story-photos-left" id="story-photos-left"></aside>
+
+        <article class="story-long-paper" id="story-long-text">
+          <!-- Los párrafos del texto largo y el poema se cargan desde js/data.js -->
+        </article>
+
+        <aside class="story-side-photos story-photos-right" id="story-photos-right"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reproductor Fijo Inferior Estilo Spotify -->
+  <footer id="spotify-player" class="player-bar hidden">
+    <div class="player-track-info">
+      <img id="player-cover" src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=150&q=80" alt="Portada" class="player-cover">
+      <div class="player-meta">
+        <div class="player-title-row">
+          <span id="player-title" class="player-title">Cargando canción...</span>
+          <span class="equalizer" id="equalizer">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
+        <span id="player-artist" class="player-artist">Artista</span>
+      </div>
+    </div>
+
+    <div class="player-controls-center">
+      <div class="player-buttons">
+        <button id="prev-btn" class="control-btn" title="Anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line></svg>
+        </button>
+        <button id="play-pause-btn" class="play-btn" title="Reproducir / Pausar">
+          <svg id="play-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg id="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button id="next-btn" class="control-btn" title="Siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line></svg>
+        </button>
+      </div>
+
+      <div class="progress-wrapper">
+        <span id="current-time" class="time-label">0:00</span>
+        <div id="progress-container" class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <span id="total-duration" class="time-label">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-extra">
+      <button id="playlist-toggle-btn" class="playlist-btn" title="Ver lista de canciones">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Playlist</span>
+      </button>
+      <div class="volume-control">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8">
+      </div>
+    </div>
+
+    <!-- Popover de Playlist -->
+    <div id="playlist-popover" class="playlist-popover hidden">
+      <div class="playlist-header">Nuestra Banda Sonora 🪐</div>
+      <ul id="playlist-items" class="playlist-items"></ul>
+    </div>
+  </footer>
+
+  <audio id="audio-engine" preload="auto"></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/space-canvas.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
